@@ -1,0 +1,9 @@
+Topic,Issue,Resolution,SLA_hours
+Billing,Invoice not received,Open Settings > Billing and resend the invoice from there.,24
+Billing,Refund request,Refunds are available within 14 days of purchase from the Billing page.,48
+Accounts,Forgot password,Use the Reset Password link on the login page. The link is valid for 1 hour.,4
+Accounts,Add a new user,Admins can add users in Settings > Team. New users receive an invite email.,8
+Integrations,Slack integration not posting,Reconnect the Slack app from Settings > Integrations and select the channel again.,12
+Exports,Export to CSV fails,Exports are limited to 100000 rows. Apply a filter and export again.,24
+Security,Enable two-factor authentication,Go to Profile > Security and scan the QR code with an authenticator app.,4
+Data,Data retention period,Deleted items are kept for 30 days before they are removed permanently.,72

@@ -1,0 +1,28 @@
+# Optional: `docker compose up --build`, then open http://localhost:8501
+# Pull the models once:  docker compose exec ollama ollama pull qwen2.5:3b-instruct
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: ["ollama:/root/.ollama"]
+    ports: ["11434:11434"]
+    # NVIDIA GPU (needs the NVIDIA Container Toolkit). Remove this block to run on CPU.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  atlas:
+    build: .
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      ATLAS_API_URL: http://localhost:8000
+    ports: ["8000:8000", "8501:8501"]
+    volumes: ["atlas-data:/data"]
+    depends_on: [ollama]
+
+volumes:
+  ollama:
+  atlas-data:

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    env:
+      # Offline, deterministic mode: no model downloads, no Ollama needed.
+      ATLAS_EMBEDDER: hash
+      ATLAS_LLM: mock
+      ATLAS_VECTOR_BACKEND: numpy
+      ATLAS_STORAGE: ${{ runner.temp }}/atlas-storage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+
+      - name: Sample data generator still works
+        run: python scripts/make_sample_data.py
+
+      - name: Unit + integration + UI smoke tests
+        run: pytest -q
+
+      - name: Evaluation gate (golden set through the full pipeline)
+        run: |
+          python -m atlas.cli ingest --samples
+          python -m atlas.cli eval --prompts v3 --min-pass 0.80 --json eval_reports/ci.json -v
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report-py${{ matrix.python-version }}
+          path: eval_reports/

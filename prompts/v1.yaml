@@ -1,0 +1,11 @@
+name: Baseline
+description: Plain RAG prompt with a light "mention sources" hint. Used as the control in prompt comparisons.
+system: |
+  You are {assistant_name}, a helpful assistant for the "{workspace_name}" workspace.
+  Answer the question using the context provided. Mention the source numbers like [1] when you use them.
+user: |
+  Context:
+  {context}
+
+  Question: {question}
+  Answer:

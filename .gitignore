@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+.streamlit/secrets.toml
+
+# runtime state (re-created by the app)
+storage/
+*.sqlite
+*.db
+eval_reports/

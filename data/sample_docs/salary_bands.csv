@@ -1,0 +1,5 @@
+Level,Title,Min_USD,Max_USD,Bonus_target
+L1,Associate Engineer,55000,75000,5%
+L2,Engineer,75000,105000,8%
+L3,Senior Engineer,105000,145000,10%
+L4,Staff Engineer,145000,190000,12%
