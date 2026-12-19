@@ -1,7 +1,5 @@
 # 🧭 Atlas — a local enterprise knowledge assistant (RAG)
 
-![CI](https://github.com/urja1srivastava/atlas-rag/actions/workflows/ci.yml/badge.svg)
-
 Ask questions in plain English and get answers **grounded in your own documents**, with every claim cited to the exact
 passage. If the documents don't support an answer, Atlas says so instead of guessing.
 Runs **fully locally and free**: Ollama (LLM), sentence-transformers (embeddings), ChromaDB (vectors), SQLite (traces). No API keys.
