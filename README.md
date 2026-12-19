@@ -84,8 +84,7 @@ Reproduce: `python -m atlas.cli eval --prompts v1,v2,v3`.
 
 `atlas/` (ingestion, retrieval, generation, guardrails, evaluation, observability, api) · `ui/` (Streamlit) · `prompts/` · `workspaces/` · `data/` (sample docs, golden set) · `tests/` (89 tests) · `scripts/` · `.github/workflows/ci.yml`
 
+## Limitations
 - No authentication: roles are chosen by the caller, which demonstrates retrieval-level access control, not identity.
 - Injection detection is pattern-based and the groundedness check is lexical, so novel attacks and fluent paraphrased errors can slip through.
 - No OCR for scanned PDFs; single-process SQLite/Chroma suits a laptop or small team. Sample data is synthetic.
-
-MIT License.
